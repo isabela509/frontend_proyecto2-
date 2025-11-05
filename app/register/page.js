@@ -1,22 +1,22 @@
-// Componente para crear un usuario
-'use client'; // Necesario para usar hooks (useState, useRouter)
+
+'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation'; // Para redirigir al usuario
+import { useRouter } from 'next/navigation'; 
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState(''); // Usaremos 'email' como el 'usuario'
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
-  const router = useRouter(); // Hook para la redirección
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // Evita que el formulario recargue la página
+    e.preventDefault();
     setMessage('Creando usuario...');
 
     try {
-      // Manda un request al backend en laravel
+
       const response = await fetch('http://localhost:8000/api/register', {
         method: 'POST',
         headers: {
@@ -25,8 +25,8 @@ export default function RegisterPage() {
         },
         body: JSON.stringify({
           name: name,
-          email: email, // El backend espera 'email'
-          password: password, // El backend espera 'password'
+          email: email,
+          password: password,
         }),
       });
 
@@ -34,12 +34,12 @@ export default function RegisterPage() {
 
       if (response.ok) {
         setMessage('¡Usuario creado con éxito! Redirigiendo al login...');
-        // Redirigimos al login después de 2 segundos
+
         setTimeout(() => {
           router.push('/login');
         }, 2000);
       } else {
-        // Muestra errores de validación (ej: email ya existe)
+
         setMessage(`Error: ${data.message || 'No se pudo crear el usuario.'}`);
       }
     } catch (error) {

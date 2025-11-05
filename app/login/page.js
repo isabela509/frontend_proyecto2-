@@ -1,12 +1,11 @@
-// Componente para hacer login
 'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Cookies from 'js-cookie'; // Importamos js-cookie
+import Cookies from 'js-cookie'; 
 
 export default function LoginPage() {
-  const [user, setUser] = useState(''); // El backend espera 'user' (que es el email)
+  const [user, setUser] = useState(''); 
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const router = useRouter();
@@ -23,28 +22,28 @@ export default function LoginPage() {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          user: user, // mandamos el usuario (email)
-          password: password, // y la contraseña
+          user: user, 
+          password: password, 
         }),
       });
 
       const data = await response.json();
 
-      // Si los valores son correctos...
+
       if (response.ok) {
         setMessage('¡Login exitoso! Redirigiendo...');
         
-        // Guarda el JWT token en un cookie llamada session
+
         Cookies.set('session', data.token, { expires: 1/24, path: '/' }); // Expira en 1 hora
 
-        // Guardamos los datos del usuario para mostrarlos en el dashboard
+
         localStorage.setItem('user_info', JSON.stringify(data.user));
 
-        // Redirige a una página /dashboard
+
         router.push('/dashboard');
         
       } else {
-        // Si las credenciales son inválidas...
+
         setMessage(`Error: ${data.error || 'Usuario o contraseña inválidos.'}`);
       }
     } catch (error) {
@@ -63,7 +62,7 @@ export default function LoginPage() {
             type="email"
             id="email"
             value={user}
-            onChange={(e) => setUser(e.target.value)} // <-- AQUÍ ESTABA EL ERROR (YA CORREGIDO)
+            onChange={(e) => setUser(e.target.value)} 
             required
             style={{ width: '100%', padding: '8px', color: '#000' }}
           />
